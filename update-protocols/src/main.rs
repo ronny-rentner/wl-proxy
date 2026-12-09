@@ -63,6 +63,7 @@ fn main() {
             allow: &[
                 "input_method_unstable_v2",
                 "drm",
+                "gtk",
                 "virtual_keyboard_unstable_v1",
             ],
             block: &[
@@ -72,7 +73,6 @@ fn main() {
                 "aura_output_management",
                 "aura_shell",
                 "chrome_color_management",
-                "gtk",
                 "mir_shell_unstable_v1",
                 "overlay_prioritizer",
                 "stream",
@@ -153,6 +153,7 @@ fn main() {
                 "xdg_activation_v1",
                 "xdg_decoration_unstable_v1",
                 "xdg_dialog_v1",
+                "xdg_foreign_unstable_v1",
                 "xdg_foreign_unstable_v2",
                 "xdg_output_unstable_v1",
                 "xdg_session_management_v1",
@@ -170,7 +171,6 @@ fn main() {
                 "linux_dmabuf_unstable_v1",
                 "tablet_unstable_v1",
                 "tablet_unstable_v2",
-                "xdg_foreign_unstable_v1",
                 "xdg_shell_unstable_v5",
                 "xdg_shell_unstable_v6",
                 "input_method_experimental_v2",

@@ -61,6 +61,7 @@ suite-jay-protocols = [
 ]
 suite-external = [
     "protocol-drm",
+    "protocol-gtk",
     "protocol-input_method_unstable_v2",
     "protocol-org_kde_kwin_blur_v1",
     "protocol-org_kde_kwin_server_decoration_palette_v1",
@@ -110,6 +111,7 @@ suite-wayland-protocols = [
     "protocol-xdg_activation_v1",
     "protocol-xdg_decoration_unstable_v1",
     "protocol-xdg_dialog_v1",
+    "protocol-xdg_foreign_unstable_v1",
     "protocol-xdg_foreign_unstable_v2",
     "protocol-xdg_output_unstable_v1",
     "protocol-xdg_session_management_v1",
@@ -189,6 +191,7 @@ protocol-jay_toplevel_icon_subject_v1 = ["protocol-jay_icon_surface_v1", "protoc
 protocol-jay_tray_v1 = ["protocol-xdg_shell"]
 protocol-jay_wl_surface_factory_v1 = []
 protocol-drm = []
+protocol-gtk = []
 protocol-input_method_unstable_v2 = ["protocol-text_input_unstable_v3"]
 protocol-org_kde_kwin_blur_v1 = []
 protocol-org_kde_kwin_server_decoration_palette_v1 = []
@@ -236,6 +239,7 @@ protocol-wp_primary_selection_unstable_v1 = []
 protocol-xdg_activation_v1 = []
 protocol-xdg_decoration_unstable_v1 = ["protocol-xdg_shell"]
 protocol-xdg_dialog_v1 = ["protocol-xdg_shell"]
+protocol-xdg_foreign_unstable_v1 = []
 protocol-xdg_foreign_unstable_v2 = []
 protocol-xdg_output_unstable_v1 = []
 protocol-xdg_session_management_v1 = ["protocol-xdg_shell"]

@@ -28,6 +28,8 @@ pub mod jay_tray_v1;
 pub mod jay_wl_surface_factory_v1;
 #[cfg(feature = "protocol-drm")]
 pub mod drm;
+#[cfg(feature = "protocol-gtk")]
+pub mod gtk;
 #[cfg(feature = "protocol-input_method_unstable_v2")]
 pub mod input_method_unstable_v2;
 #[cfg(feature = "protocol-org_kde_kwin_blur_v1")]
@@ -123,6 +125,8 @@ pub mod xdg_activation_v1;
 pub mod xdg_decoration_unstable_v1;
 #[cfg(feature = "protocol-xdg_dialog_v1")]
 pub mod xdg_dialog_v1;
+#[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+pub mod xdg_foreign_unstable_v1;
 #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
 pub mod xdg_foreign_unstable_v2;
 #[cfg(feature = "protocol-xdg_output_unstable_v1")]
@@ -330,6 +334,20 @@ mod all_types {
     pub(super) use super::drm::wl_drm::WlDrmFormat;
     #[cfg(feature = "protocol-drm")]
     pub(super) use super::drm::wl_drm::WlDrmCapability;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_shell1::GtkShell1;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_shell1::GtkShell1Capability;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_surface1::GtkSurface1;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_surface1::GtkSurface1State;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_surface1::GtkSurface1EdgeConstraint;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_surface1::GtkSurface1Gesture;
+    #[cfg(feature = "protocol-gtk")]
+    pub(super) use super::gtk::gtk_surface1::GtkSurface1Error;
     #[cfg(feature = "protocol-input_method_unstable_v2")]
     pub(super) use super::input_method_unstable_v2::zwp_input_method_keyboard_grab_v2::ZwpInputMethodKeyboardGrabV2;
     #[cfg(feature = "protocol-input_method_unstable_v2")]
@@ -817,6 +835,14 @@ mod all_types {
     pub(super) use super::xdg_dialog_v1::xdg_wm_dialog_v1::XdgWmDialogV1;
     #[cfg(feature = "protocol-xdg_dialog_v1")]
     pub(super) use super::xdg_dialog_v1::xdg_wm_dialog_v1::XdgWmDialogV1Error;
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    pub(super) use super::xdg_foreign_unstable_v1::zxdg_exported_v1::ZxdgExportedV1;
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    pub(super) use super::xdg_foreign_unstable_v1::zxdg_exporter_v1::ZxdgExporterV1;
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    pub(super) use super::xdg_foreign_unstable_v1::zxdg_imported_v1::ZxdgImportedV1;
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    pub(super) use super::xdg_foreign_unstable_v1::zxdg_importer_v1::ZxdgImporterV1;
     #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
     pub(super) use super::xdg_foreign_unstable_v2::zxdg_exported_v2::ZxdgExportedV2;
     #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
@@ -1474,6 +1500,14 @@ mod all_types {
                     #[cfg(feature = "protocol-drm")] { Some(ObjectInterface::WlDrm) }
                     #[cfg(not(feature = "protocol-drm"))] { None }
                 },
+                "gtk_shell1" => {
+                    #[cfg(feature = "protocol-gtk")] { Some(ObjectInterface::GtkShell1) }
+                    #[cfg(not(feature = "protocol-gtk"))] { None }
+                },
+                "gtk_surface1" => {
+                    #[cfg(feature = "protocol-gtk")] { Some(ObjectInterface::GtkSurface1) }
+                    #[cfg(not(feature = "protocol-gtk"))] { None }
+                },
                 "zwp_input_method_keyboard_grab_v2" => {
                     #[cfg(feature = "protocol-input_method_unstable_v2")] { Some(ObjectInterface::ZwpInputMethodKeyboardGrabV2) }
                     #[cfg(not(feature = "protocol-input_method_unstable_v2"))] { None }
@@ -2000,6 +2034,22 @@ mod all_types {
                 "xdg_wm_dialog_v1" => {
                     #[cfg(feature = "protocol-xdg_dialog_v1")] { Some(ObjectInterface::XdgWmDialogV1) }
                     #[cfg(not(feature = "protocol-xdg_dialog_v1"))] { None }
+                },
+                "zxdg_exported_v1" => {
+                    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")] { Some(ObjectInterface::ZxdgExportedV1) }
+                    #[cfg(not(feature = "protocol-xdg_foreign_unstable_v1"))] { None }
+                },
+                "zxdg_exporter_v1" => {
+                    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")] { Some(ObjectInterface::ZxdgExporterV1) }
+                    #[cfg(not(feature = "protocol-xdg_foreign_unstable_v1"))] { None }
+                },
+                "zxdg_imported_v1" => {
+                    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")] { Some(ObjectInterface::ZxdgImportedV1) }
+                    #[cfg(not(feature = "protocol-xdg_foreign_unstable_v1"))] { None }
+                },
+                "zxdg_importer_v1" => {
+                    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")] { Some(ObjectInterface::ZxdgImporterV1) }
+                    #[cfg(not(feature = "protocol-xdg_foreign_unstable_v1"))] { None }
                 },
                 "zxdg_exported_v2" => {
                     #[cfg(feature = "protocol-xdg_foreign_unstable_v2")] { Some(ObjectInterface::ZxdgExportedV2) }
@@ -2726,6 +2776,20 @@ mod all_types {
                         return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
                     }
                     Ok(WlDrm::new(state, version))
+                }
+                #[cfg(feature = "protocol-gtk")]
+                Self::GtkShell1 => {
+                    if version > GtkShell1::XML_VERSION {
+                        return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
+                    }
+                    Ok(GtkShell1::new(state, version))
+                }
+                #[cfg(feature = "protocol-gtk")]
+                Self::GtkSurface1 => {
+                    if version > GtkSurface1::XML_VERSION {
+                        return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
+                    }
+                    Ok(GtkSurface1::new(state, version))
                 }
                 #[cfg(feature = "protocol-input_method_unstable_v2")]
                 Self::ZwpInputMethodKeyboardGrabV2 => {
@@ -3747,6 +3811,34 @@ mod all_types {
                     }
                     Ok(XdgWmDialogV1::new(state, version))
                 }
+                #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+                Self::ZxdgExportedV1 => {
+                    if version > ZxdgExportedV1::XML_VERSION {
+                        return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
+                    }
+                    Ok(ZxdgExportedV1::new(state, version))
+                }
+                #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+                Self::ZxdgExporterV1 => {
+                    if version > ZxdgExporterV1::XML_VERSION {
+                        return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
+                    }
+                    Ok(ZxdgExporterV1::new(state, version))
+                }
+                #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+                Self::ZxdgImportedV1 => {
+                    if version > ZxdgImportedV1::XML_VERSION {
+                        return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
+                    }
+                    Ok(ZxdgImportedV1::new(state, version))
+                }
+                #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+                Self::ZxdgImporterV1 => {
+                    if version > ZxdgImporterV1::XML_VERSION {
+                        return Err(ObjectError(ObjectErrorKind::MaxVersion(self, version)));
+                    }
+                    Ok(ZxdgImporterV1::new(state, version))
+                }
                 #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
                 Self::ZxdgExportedV2 => {
                     if version > ZxdgExportedV2::XML_VERSION {
@@ -4756,6 +4848,12 @@ pub enum ObjectInterface {
     /// wl_drm
     #[cfg(feature = "protocol-drm")]
     WlDrm,
+    /// gtk_shell1
+    #[cfg(feature = "protocol-gtk")]
+    GtkShell1,
+    /// gtk_surface1
+    #[cfg(feature = "protocol-gtk")]
+    GtkSurface1,
     /// zwp_input_method_keyboard_grab_v2
     #[cfg(feature = "protocol-input_method_unstable_v2")]
     ZwpInputMethodKeyboardGrabV2,
@@ -5180,6 +5278,18 @@ pub enum ObjectInterface {
     /// xdg_wm_dialog_v1
     #[cfg(feature = "protocol-xdg_dialog_v1")]
     XdgWmDialogV1,
+    /// zxdg_exported_v1
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    ZxdgExportedV1,
+    /// zxdg_exporter_v1
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    ZxdgExporterV1,
+    /// zxdg_imported_v1
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    ZxdgImportedV1,
+    /// zxdg_importer_v1
+    #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+    ZxdgImporterV1,
     /// zxdg_exported_v2
     #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
     ZxdgExportedV2,
@@ -5634,6 +5744,10 @@ impl ObjectInterface {
             Self::JayWlSurfaceFactoryV1 => "jay_wl_surface_factory_v1",
             #[cfg(feature = "protocol-drm")]
             Self::WlDrm => "wl_drm",
+            #[cfg(feature = "protocol-gtk")]
+            Self::GtkShell1 => "gtk_shell1",
+            #[cfg(feature = "protocol-gtk")]
+            Self::GtkSurface1 => "gtk_surface1",
             #[cfg(feature = "protocol-input_method_unstable_v2")]
             Self::ZwpInputMethodKeyboardGrabV2 => "zwp_input_method_keyboard_grab_v2",
             #[cfg(feature = "protocol-input_method_unstable_v2")]
@@ -5909,6 +6023,14 @@ impl ObjectInterface {
             Self::XdgDialogV1 => "xdg_dialog_v1",
             #[cfg(feature = "protocol-xdg_dialog_v1")]
             Self::XdgWmDialogV1 => "xdg_wm_dialog_v1",
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgExportedV1 => "zxdg_exported_v1",
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgExporterV1 => "zxdg_exporter_v1",
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgImportedV1 => "zxdg_imported_v1",
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgImporterV1 => "zxdg_importer_v1",
             #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
             Self::ZxdgExportedV2 => "zxdg_exported_v2",
             #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
@@ -6232,6 +6354,10 @@ impl ObjectInterface {
             Self::JayWlSurfaceFactoryV1 => 65535,
             #[cfg(feature = "protocol-drm")]
             Self::WlDrm => 2,
+            #[cfg(feature = "protocol-gtk")]
+            Self::GtkShell1 => 5,
+            #[cfg(feature = "protocol-gtk")]
+            Self::GtkSurface1 => 5,
             #[cfg(feature = "protocol-input_method_unstable_v2")]
             Self::ZwpInputMethodKeyboardGrabV2 => 1,
             #[cfg(feature = "protocol-input_method_unstable_v2")]
@@ -6507,6 +6633,14 @@ impl ObjectInterface {
             Self::XdgDialogV1 => 1,
             #[cfg(feature = "protocol-xdg_dialog_v1")]
             Self::XdgWmDialogV1 => 1,
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgExportedV1 => 1,
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgExporterV1 => 1,
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgImportedV1 => 1,
+            #[cfg(feature = "protocol-xdg_foreign_unstable_v1")]
+            Self::ZxdgImporterV1 => 1,
             #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
             Self::ZxdgExportedV2 => 1,
             #[cfg(feature = "protocol-xdg_foreign_unstable_v2")]
